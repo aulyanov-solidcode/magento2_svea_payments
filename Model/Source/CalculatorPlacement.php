@@ -9,6 +9,7 @@ class CalculatorPlacement implements OptionSourceInterface
     public const CART = 'checkout_cart_index';
     public const CHECKOUT = 'checkout_index_index';
     public const PRODUCT_PAGES = 'catalog_product_view';
+    public const ONE_STEP_CHECKOUT = 'onestepcheckout_index_index';
 
     public function toOptionArray()
     {
@@ -24,6 +25,10 @@ class CalculatorPlacement implements OptionSourceInterface
             [
                 'value' => self::PRODUCT_PAGES,
                 'label' => 'Product Pages'
+            ],
+            [
+                'value' => self::ONE_STEP_CHECKOUT,
+                'label' => 'One Step Checkout (if installed)'
             ],
         ];
     }

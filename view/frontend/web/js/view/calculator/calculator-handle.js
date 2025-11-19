@@ -158,15 +158,19 @@ define([
          * @param {string} display the value of the display css style ("none" or "block")
          */
         displayCalculator: function (display) {
-            const calcSelector = '#svea-pp-calculator-container';
-            //document.querySelector(calcSelector).style["display"] = display;
+            const calcId = 'svea-pp-calculator-container';
+            const calcEl = document.getElementById(calcId);
+            if (!calcEl) {
+                // calculator not enabled for the current page
+                return;
+            }
 
             if (display) {
-                document.querySelector(calcSelector).classList.remove("displayNone");
-                document.querySelector(calcSelector).classList.add("displayBlock");
+                calcEl.classList.remove("displayNone");
+                calcEl.classList.add("displayBlock");
             } else {
-                document.querySelector(calcSelector).classList.remove("displayBlock");
-                document.querySelector(calcSelector).classList.add("displayNone");
+                calcEl.classList.remove("displayBlock");
+                calcEl.classList.add("displayNone");
             }
         },
 
