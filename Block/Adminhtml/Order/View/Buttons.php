@@ -92,7 +92,8 @@ class Buttons extends View
         return [
             'status_query' => [
                 'label' => __('Status Query'),
-                'onclick' => sprintf('setLocation("%s")', $this->getUrl('svea_payment/order/statusCheck')),
+                'onclick' => sprintf('setLocation("%s")', $this->getUrl('svea_payment/order/statusCheck',
+                    ['store_id' => $this->getOrder()->getStoreId()])),
             ],
         ];
     }
